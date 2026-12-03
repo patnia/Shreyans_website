@@ -28,7 +28,13 @@ export function Footer() {
         <div>
           <h4 className="mb-3 font-mono text-[12.5px] tracking-[0.1em] text-ink">CERTIFIED</h4>
           <p className="py-1 text-sm">IATF 16949:2016</p>
-          <p className="py-1 text-sm">ZED Certified</p>
+          <p className="py-1 text-sm">ISO 9001:2015</p>
+          <p className="py-1 text-sm">ISO 14001:2015</p>
+          <p className="py-1 text-sm">ISO 45001:2018</p>
+          <p className="py-1 text-sm">
+            ISO 13485:2016 <span className="text-muted">(in process)</span>
+          </p>
+          <p className="py-1 text-sm">ZED Silver Certified</p>
           <p className="py-1 text-sm">Maruti Green Zone Supplier</p>
         </div>
 
@@ -62,7 +68,7 @@ export function Footer() {
 
       <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 border-t border-white/10 px-6 py-4 font-mono text-[11.5px] text-muted">
         <span>© 1989–2026 Shreyans Auto &amp; Components Pvt. Ltd. · shreyansagricon.com</span>
-        <span>IATF 16949:2016 · ZED · 100% OEM</span>
+        <span>IATF 16949:2016 · ZED Silver · 100% OEM</span>
       </div>
     </footer>
   );

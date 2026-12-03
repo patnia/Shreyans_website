@@ -4,18 +4,20 @@ import { MovingBorderButton } from "@/components/ui/moving-border";
 import { MarketText } from "@/components/market-text";
 import { SpecializationGrid } from "@/components/specialization-grid";
 import { MaterialsSection } from "@/components/materials-section";
-import { Car, HardHat, RadioTower, Tractor, Wrench } from "lucide-react";
+import { Car, Cog, HardHat, Plug, Stethoscope, Tractor, Wrench } from "lucide-react";
 
 const sectors = [
   { name: "Automotive", Icon: Car },
   { name: "Agriculture", Icon: Tractor },
   { name: "Construction", Icon: HardHat },
   { name: "Tools & Accessories", Icon: Wrench },
-  { name: "Telecom & Switchgear", Icon: RadioTower },
+  { name: "Connectors", Icon: Plug },
+  { name: "Actuators", Icon: Cog },
+  { name: "Medical", Icon: Stethoscope },
 ];
 
 const products = [
-  { img: "shafts.jpg", name: "Dowells, Pins & Shafts", desc: "Ground, polished, passivated, electroplated and super-finished.", meta: "Stainless steel, brass · Ø within 2µm · below Ra 0.5" },
+  { img: "shafts.jpg", name: "Dowells, Pins & Shafts", desc: "Ground, polished, passivated, electroplated and super-finished.", meta: "Stainless steel, brass · Ø within 2µm · down to Ra 0.2" },
   { img: "automotive.jpg", name: "Automotive Parts", desc: "Child parts for solenoid valves, EGR, central locking, dashboard and sensors.", meta: "Brass, SS 303/430/316, aluminium, polymer, alloy steel" },
   { img: "farm.jpg", name: "Farm Accessories", desc: "Eye bolts, hinge pins, forged & cold-forged pins, Cat 1/2/3 balls, bushes, sleeves.", meta: "Forged & machined" },
   { img: "hydraulic.jpg", name: "Hydraulic Fittings", desc: "Straight and bend fittings in metric, NPT and BSPT threads.", meta: "Alloy steel, stainless steel" },
@@ -68,7 +70,7 @@ export default function ProductsPage() {
 
       <section className="mx-auto max-w-6xl border-t border-line px-6 py-16">
         <h2 className="font-heading mb-8 text-3xl font-bold text-ink">Sectors we serve</h2>
-        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-7">
           {sectors.map(({ name, Icon }) => (
             <li key={name} className="flex flex-col items-center gap-3 bg-panel px-3 py-8 text-center max-sm:last:col-span-2">
               <Icon size={30} strokeWidth={1.5} className="text-accent" aria-hidden="true" />

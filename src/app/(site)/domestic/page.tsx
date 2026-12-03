@@ -6,7 +6,7 @@ import { MovingBorderButton } from "@/components/ui/moving-border";
 import { RfqForm } from "@/components/rfq-form";
 import { TurnedRing } from "@/components/ui/turned-ring";
 
-const sectors = ["Automotive", "Agriculture", "Construction", "Tools & Accessories", "Oil & Gas", "Telecom & Switchgear"];
+const sectors = ["Automotive", "Agriculture", "Construction", "Tools & Accessories", "Connectors", "Actuators", "Medical"];
 
 const checklist = [
   "Bar & chucked CNC turning to Ø200 mm",
@@ -32,12 +32,12 @@ export default function DomesticPage() {
         <div className="mb-3 font-mono text-xs font-bold tracking-[0.16em] text-muted">HOW IT WORKS</div>
         <p className="mb-10 max-w-[64ch] text-body">
           No sourcing model, no middle step: you send a drawing, we machine to print in-house and inspect against
-          your check sheets before dispatch. IATF 16949:2016 and ZED certified, and a recognised Maruti Green
+          your check sheets before dispatch. IATF 16949:2016 and ZED Silver certified, and a recognised Maruti Green
           Zone Supplier.
         </p>
         <div className="mb-10 flex flex-wrap gap-10">
           <StatCounter value={2} suffix="µm" label="DIAMETER ACCURACY" />
-          <StatCounter value={0.5} decimals={1} prefix="Ra " label="SURFACE FINISH" />
+          <StatCounter value={0.2} decimals={1} prefix="Ra " label="SURFACE FINISH" />
           <StatCounter value={50} suffix="+" label="MACHINES" />
           <StatCounter value={1989} label="SINCE" />
         </div>

@@ -4,7 +4,7 @@ import { MovingBorderButton } from "@/components/ui/moving-border";
 const checklist = [
   "Run by people trained in the OEM work environment",
   "Diameter accuracy within 2 microns",
-  "Surface finish below Ra 0.5",
+  "Surface finish down to Ra 0.2",
   "Standard or customer check sheets per part",
   "In-process inspection during production",
   "Final inspection before every dispatch",
@@ -12,8 +12,12 @@ const checklist = [
 ];
 
 const badges = [
-  { ring: "★", title: "IATF 16949:2016", sub: "Certified quality management system" },
-  { ring: "Z", title: "ZED Certified", sub: "Zero Defect, Zero Effect manufacturing" },
+  { ring: "★", title: "IATF 16949:2016", sub: "Automotive quality management system" },
+  { ring: "Q", title: "ISO 9001:2015", sub: "Quality management system" },
+  { ring: "E", title: "ISO 14001:2015", sub: "Environmental management system" },
+  { ring: "S", title: "ISO 45001:2018", sub: "Occupational health and safety management" },
+  { ring: "+", title: "ISO 13485:2016", sub: "Medical device quality management · in process" },
+  { ring: "Z", title: "ZED Silver Certified", sub: "Zero Defect, Zero Effect manufacturing" },
   { ring: "M", title: "Maruti Green Zone", sub: "Recognised supplier performance" },
 ];
 

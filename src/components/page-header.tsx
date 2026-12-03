@@ -10,7 +10,7 @@ export function PageHeader({
   decoration?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-panel">
+    <section className="theme-dark relative overflow-hidden border-b border-line bg-bg">
       {decoration}
       <div className="relative mx-auto grid max-w-6xl gap-6 px-6 pt-14 pb-10 md:grid-cols-[1.15fr_0.85fr] md:items-end md:gap-14 md:pt-20 md:pb-12">
         <div>

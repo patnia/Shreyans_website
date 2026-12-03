@@ -6,7 +6,7 @@ import { MarketText } from "@/components/market-text";
 const milestones = [
   { yr: "1989", text: "Shreyans Group founded by Mr. Shreyans Patni; precision turned parts and sub-assemblies for Indian OEMs, from Faridabad, Haryana." },
   { yr: "1990s–2000s", text: "Capacity expands across CNC turning, sliding-head automats and machining centres; metrology lab built out." },
-  { yr: "Certified", text: "IATF 16949:2016 quality management and ZED certification; recognised as a Maruti Green Zone Supplier." },
+  { yr: "Certified", text: "IATF 16949:2016 quality management and ZED Silver certification; recognised as a Maruti Green Zone Supplier." },
   { yr: "Export", text: "Shreyans AgriCon Products (SAP) launched for the export segment: a single-source S.P.A. model now serving the USA, Canada, UK and Indonesia." },
 ];
 

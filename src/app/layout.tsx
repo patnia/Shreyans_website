@@ -24,7 +24,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Precision Machined Components · Shreyans Agricon",
   description:
-    "Shreyans Agricon: precision machined components and sub-assemblies, IATF 16949:2016 & ZED certified, Faridabad, India.",
+    "Shreyans Agricon: precision machined components and sub-assemblies, IATF 16949:2016 & ZED Silver certified, Faridabad, India.",
 };
 
 export default function RootLayout({
