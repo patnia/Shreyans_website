@@ -19,11 +19,18 @@ export default function DomesticPage() {
   return (
     <>
       <PageHeader
-        eyebrow="DOMESTIC · SHREYANS AUTO & COMPONENTS"
+        eyebrow={
+          <>
+            <span className="block">DOMESTIC SUPPLY</span>
+            <span className="font-heading mt-3 block text-xl font-extrabold tracking-normal text-accent md:text-2xl">
+              Shreyans Auto and Components Pvt. Ltd.
+            </span>
+          </>
+        }
         title="Precision parts for India's OEMs."
         decoration={<TurnedRing />}
       >
-        Shreyans Auto &amp; Components (SAC) is the domestic engine behind Shreyans Agricon Products: the same
+        Shreyans Auto and Components Pvt. Ltd. (SAC) is the domestic engine behind Shreyans Agricon Products: the same
         Faridabad shop, machine list and quality system, supplying automotive, agriculture, construction and
         industrial OEMs directly across India since 1989.
       </PageHeader>
@@ -35,7 +42,7 @@ export default function DomesticPage() {
           your check sheets before dispatch. IATF 16949:2016 and ZED Silver certified, and a recognised Maruti Green
           Zone Supplier.
         </p>
-        <div className="mb-10 flex flex-wrap gap-10">
+        <div className="mb-10 grid grid-cols-2 gap-y-8 rounded-2xl border border-line bg-panel py-8 text-center md:grid-cols-4 md:divide-x md:divide-line [&_.font-mono]:font-semibold [&_.font-mono]:text-[#1f4d19] [&>div]:md:px-6">
           <StatCounter value={2} suffix="µm" label="DIAMETER ACCURACY" />
           <StatCounter value={0.2} decimals={1} prefix="Ra " label="SURFACE FINISH" />
           <StatCounter value={50} suffix="+" label="MACHINES" />
