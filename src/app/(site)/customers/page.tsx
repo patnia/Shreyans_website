@@ -1,25 +1,25 @@
 import Image from "next/image";
 import { PageHeader } from "@/components/page-header";
-import { LogoMarquee } from "@/components/ui/logo-marquee";
+import { LogoRows } from "@/components/ui/logo-rows";
 import { MovingBorderButton } from "@/components/ui/moving-border";
 import { MarketText, MarketOnly } from "@/components/market-text";
 
 const customers = [
-  { slug: "bhartia", name: "Bhartia Industries" },
-  { slug: "clean-mobility", name: "Clean Mobility Technologies" },
-  { slug: "dorset", name: "Dorset" },
-  { slug: "forvia", name: "Forvia" },
-  { slug: "futaba", name: "Futaba Industrial" },
-  { slug: "gates", name: "Gates" },
-  { slug: "hella", name: "Hella" },
-  { slug: "hero-motors", name: "Hero Motors" },
-  { slug: "motherson", name: "Motherson" },
-  { slug: "omega-seiki", name: "Omega Seiki" },
-  { slug: "padmini-vna", name: "Padmini VNA Mechatronics" },
-  { slug: "pricol", name: "Pricol" },
-  { slug: "quadsun-solar", name: "Quadsun Solar Solutions" },
-  { slug: "quality-needles", name: "Quality Needles" },
-  { slug: "uniparts", name: "Uniparts Group" },
+  { slug: "bhartia", name: "Bhartia Industries", color: "#e42d32" },
+  { slug: "clean-mobility", name: "Clean Mobility Technologies", color: "#00759e" },
+  { slug: "dorset", name: "Dorset", color: "#4a1058" },
+  { slug: "forvia", name: "Forvia", color: "#1226ca" },
+  { slug: "futaba", name: "Futaba Industrial", color: "#327d39" },
+  { slug: "gates", name: "Gates", color: "#1a1a1a" },
+  { slug: "hella", name: "Hella", color: "#fec802" },
+  { slug: "hero-motors", name: "Hero Motors", color: "#e03832" },
+  { slug: "motherson", name: "Motherson", color: "#d21d21" },
+  { slug: "omega-seiki", name: "Omega Seiki", color: "#1f3d8b" },
+  { slug: "padmini-vna", name: "Padmini VNA Mechatronics", color: "#30ac4c" },
+  { slug: "pricol", name: "Pricol", color: "#1f71bb" },
+  { slug: "quadsun-solar", name: "Quadsun Solar Solutions", color: "#065199" },
+  { slug: "quality-needles", name: "Quality Needles", color: "#e76400" },
+  { slug: "uniparts", name: "Uniparts Group", color: "#3a5582" },
 ];
 
 const logos = customers.map((c) => ({ src: `/images/customers/${c.slug}.png`, alt: c.name }));
@@ -37,32 +37,51 @@ export default function CustomersPage() {
         />
       </PageHeader>
 
-      <section className="mx-auto max-w-6xl px-6 pt-10 pb-16">
-        <LogoMarquee logos={logos} speed={40} />
-        <p className="mt-6 text-center text-xs text-muted">
-          <MarketOnly show="domestic">Our established domestic OEM customer base, shown here as proof of scale and quality standard.</MarketOnly>
-        </p>
+      <section className="theme-dark relative isolate overflow-hidden bg-bg py-14">
+        <Image
+          src="/images/capabilities/floor-1.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-20 object-cover opacity-45"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-dark/70 via-dark/35 to-dark/75" aria-hidden="true" />
+        <div className="mb-6 text-center font-mono text-sm font-semibold tracking-[0.16em] text-accent [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">MADE ON THIS FLOOR FOR</div>
+        <LogoRows logos={logos} single />
+        <MarketOnly show="domestic">
+          <p className="mx-auto mt-6 max-w-6xl px-6 text-center text-sm font-medium text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">
+            Our established domestic OEM customer base, shown here as proof of scale and quality standard.
+          </p>
+        </MarketOnly>
+      </section>
 
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-6">
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-5">
           {customers.map((c) => (
-            <figure key={c.slug} className="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4">
+            <figure
+              key={c.slug}
+              className="flex flex-col items-center gap-3 rounded-xl border border-t-[6px] border-line bg-panel p-4 shadow-sm transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-md"
+              style={{ borderTopColor: c.color }}
+            >
               <Image src={`/images/customers/${c.slug}.png`} alt={c.name} width={120} height={50} className="h-11 w-full object-contain" />
-              <figcaption className="text-center text-xs text-muted">{c.name}</figcaption>
+              <figcaption className="text-center text-sm font-medium text-body">{c.name}</figcaption>
             </figure>
           ))}
         </div>
       </section>
 
       <MarketOnly show="domestic">
-        <section className="border-y border-line bg-panel">
-          <div className="mx-auto max-w-6xl px-6 py-16">
-            <div className="mb-3 font-mono text-xs font-bold tracking-[0.16em] text-muted">EXPORT MARKETS</div>
-            <h2 className="font-heading mb-6 text-3xl font-bold text-ink">Serving customers across three continents.</h2>
-            <div className="flex flex-wrap gap-2">
+        <section className="theme-dark bg-bg">
+          <div className="mx-auto max-w-6xl px-6 py-16 text-center">
+            <div className="mb-3 font-mono text-xs tracking-[0.16em] text-accent">EXPORT MARKETS</div>
+            <h2 className="font-heading mb-10 text-3xl font-bold text-ink">Serving customers across three continents.</h2>
+            <ul className="grid grid-cols-2 gap-y-8 md:grid-cols-4 md:divide-x md:divide-white/25">
               {["USA", "Canada", "UK", "Indonesia"].map((c) => (
-                <span key={c} className="rounded-md border border-line bg-bg px-3 py-1.5 text-[13px] text-ink">{c}</span>
+                <li key={c} className="font-heading text-3xl font-extrabold text-ink md:text-4xl">
+                  {c}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       </MarketOnly>
