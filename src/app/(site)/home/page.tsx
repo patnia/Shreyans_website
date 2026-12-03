@@ -1,19 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
 import { StatCounter } from "@/components/ui/stat-counter";
-import { LogoMarquee } from "@/components/ui/logo-marquee";
+import { LogoRows } from "@/components/ui/logo-rows";
+import { ExportMap } from "@/components/export-map";
+import { StatsBand } from "@/components/stats-band";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { IntroAnimation } from "@/components/intro-animation";
 
 const customerLogos = [
-  "pricol", "hero-motors", "futaba", "uniparts", "forvia", "motherson", "padmini-vna", "bhartia",
-].map((name) => ({ src: `/images/customers/${name}.png`, alt: name }));
+  ["bhartia", "Bhartia Industries"],
+  ["clean-mobility", "Clean Mobility Technologies"],
+  ["dorset", "Dorset"],
+  ["forvia", "Forvia"],
+  ["futaba", "Futaba Industrial"],
+  ["gates", "Gates"],
+  ["hella", "Hella"],
+  ["hero-motors", "Hero Motors"],
+  ["motherson", "Motherson"],
+  ["omega-seiki", "Omega Seiki"],
+  ["padmini-vna", "Padmini VNA Mechatronics"],
+  ["pricol", "Pricol"],
+  ["quadsun-solar", "Quadsun Solar Solutions"],
+  ["quality-needles", "Quality Needles"],
+  ["uniparts", "Uniparts Group"],
+].map(([slug, alt]) => ({ src: `/images/customers/${slug}.png`, alt }));
 
 const floor = [
   { name: "CNC turning centres", note: "Chuck diameters to Ø200 mm", img: "/images/capabilities/machines/cnc-turning-center.jpg" },
-  { name: "Sliding-head automats", note: "Small, complex parts at volume", img: "/images/capabilities/machines/sliding-head-automats.jpg" },
-  { name: "Vertical machining centres", note: "700×550 mm table", img: "/images/capabilities/machines/vmc.jpg" },
-  { name: "Quality standard room", note: "VMM, contour and roughness testing", img: "/images/capabilities/inspection/contour-tracer.jpg" },
+  { name: "Sliding-head automats", note: "Small, complex parts at volume", img: "/images/capabilities/machines/petermann.jpg" },
+  { name: "Vertical machining centres", note: "400×500×450 mm", img: "/images/capabilities/machines/vmc.jpg" },
+  { name: "CNC 5-axis sliding head", note: "Live tooling, bar stock to Ø20 mm", img: "/images/capabilities/machines/cnc-5-axis-sliding-head.jpg" },
 ];
 
 export default function Home() {
@@ -23,37 +39,30 @@ export default function Home() {
       <HeroSlideshow />
 
       <section className="bg-panel">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-[1fr_auto] md:items-end md:py-28">
-          <div>
-            <p className="font-heading max-w-[24ch] text-3xl font-bold leading-[1.2] text-ink md:text-[2.75rem]">
+        <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+          <p className="font-heading text-2xl font-bold leading-[1.3] text-ink [text-wrap:pretty]! md:text-[2.1rem]">
               Precision machined components for domestic and international buyers, manufactured in Faridabad, India
-              and exported to the USA, Canada, UK and Indonesia.
-            </p>
-            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.1em] text-muted">
-              {["EST. 1989", "IATF 16949:2016", "ZED CERTIFIED", "MARUTI GREEN ZONE"].map((c) => (
+            and exported to the USA, Canada, UK and Indonesia.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-8">
+            <ul className="flex flex-wrap gap-x-8 gap-y-3 font-mono text-sm tracking-[0.1em] text-muted md:text-base">
+              {["EST. 1989", "IATF 16949:2016", "ZED SILVER CERTIFIED", "MARUTI GREEN ZONE"].map((c) => (
                 <li key={c} className="border-l-2 border-accent pl-3">
                   {c}
                 </li>
               ))}
             </ul>
+            <Link
+              href="/products/#families"
+              className="inline-flex flex-none items-center justify-center rounded-full bg-accent px-8 py-4 text-base font-bold text-accent-ink transition-colors hover:bg-accent-hover"
+            >
+              View product families
+            </Link>
           </div>
-          <Link
-            href="/products/#families"
-            className="inline-flex items-center justify-center rounded-full bg-accent px-8 py-4 text-base font-bold text-accent-ink transition-colors hover:bg-accent-hover"
-          >
-            View product families
-          </Link>
         </div>
       </section>
 
-      <section className="border-y border-line">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-10 px-6 py-14 md:grid-cols-4 md:divide-x md:divide-line [&>div]:md:px-8 [&>div:first-child]:md:pl-0">
-          <StatCounter value={2} suffix="µm" label="DIAMETER ACCURACY" />
-          <StatCounter value={0.5} decimals={1} prefix="Ra " label="SURFACE FINISH" />
-          <StatCounter value={50} suffix="+" label="MACHINES" />
-          <StatCounter value={1989} label="SINCE" />
-        </div>
-      </section>
+      <StatsBand />
 
       <section className="mx-auto max-w-6xl px-6 py-20 md:py-24">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
@@ -79,14 +88,30 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-panel">
-        <div className="mx-auto max-w-6xl px-6 py-16 text-center">
-          <h2 className="font-heading mb-2 text-2xl font-bold text-ink">
-            Supplying the names that build India, and exporting worldwide.
-          </h2>
-          <p className="mb-10 font-mono text-xs tracking-[0.14em] text-muted">TRUSTED BY OEMs · 100% OEM SUPPLIES</p>
-          <LogoMarquee logos={customerLogos} />
-          <Link href="/customers/" className="mt-8 inline-block text-sm font-bold text-accent hover:text-accent-hover">
+      <section className="theme-dark bg-bg py-16 md:py-20 [&_.font-mono.mt-2]:text-accent">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <div className="mb-3 font-mono text-xs tracking-[0.16em] text-accent">TRUSTED BY OEMs · EXPORTING WORLDWIDE</div>
+            <h2 className="font-heading mb-4 text-3xl font-bold leading-[1.18] text-ink md:text-[2.4rem]">
+              Supplying the names that build India, and exporting worldwide.
+            </h2>
+            <p className="mb-8 max-w-[44ch] text-body">
+              Made in Faridabad and shipped to customers in the USA, Canada, the UK and Indonesia.
+            </p>
+            <div className="grid grid-cols-2 gap-y-6 [&>div]:px-5 [&>div:nth-child(even)]:border-l [&>div:nth-child(even)]:border-white/25">
+              <StatCounter value={15} suffix="+" label="OEM CUSTOMERS" />
+              <StatCounter value={4} label="EXPORT COUNTRIES" />
+              <StatCounter value={1989} label="SUPPLYING SINCE" />
+              <StatCounter value={100} suffix="%" label="OEM SUPPLIES" />
+            </div>
+          </div>
+          <ExportMap className="h-auto w-full" />
+        </div>
+        <div className="mt-14">
+          <LogoRows logos={customerLogos} />
+        </div>
+        <div className="mt-9 text-center">
+          <Link href="/customers/" className="text-sm font-bold text-accent hover:text-accent-hover">
             See all customers →
           </Link>
         </div>

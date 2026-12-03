@@ -103,6 +103,12 @@ p.font-heading {
 .animate-marquee {
   animation: marquee linear infinite;
 }
+.marquee-rev {
+  animation-name: marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: reverse;
+}
 
 /* Foundry & Forge signature motif — embers drifting up through the Home hero. */
 @keyframes ember-rise {
@@ -124,7 +130,20 @@ p.font-heading {
   animation-iteration-count: infinite;
 }
 
+/* Export map: dashes drift outward along each route. */
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.route-flow {
+  animation: route-flow 1.2s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .flight {
+    display: none;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
