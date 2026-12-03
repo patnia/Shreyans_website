@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { PageHeader } from "@/components/page-header";
-import { StatCounter } from "@/components/ui/stat-counter";
+import { StatsBand } from "@/components/stats-band";
 import { MovingBorderButton } from "@/components/ui/moving-border";
 
 const mainMachines = [
@@ -17,7 +17,7 @@ const mainMachines = [
   {
     name: "Vertical Machining Centres",
     img: "/images/capabilities/machines/vmc.jpg",
-    desc: "BFW and Ace VMCs on a 700×550 mm table for milled and multi-axis work.",
+    desc: "BFW and Ace VMCs, 400×500×450 mm, for milled and multi-axis work.",
   },
 ];
 
@@ -48,7 +48,7 @@ const mainInspection = [
   {
     name: "Surface Roughness Tester",
     img: "/images/capabilities/inspection/surface-roughness-tester.jpg",
-    desc: "Checks every job's finish against Ra 0.5.",
+    desc: "Checks every job's finish against Ra 0.2.",
   },
 ];
 
@@ -113,19 +113,15 @@ function MachineCard({ name, img, desc }: { name: string; img: string; desc: str
 export default function CapabilitiesPage() {
   return (
     <>
-      <PageHeader eyebrow="CAPABILITIES" title="Machining and inspection, under one roof.">
+      <PageHeader eyebrow="CAPABILITIES" title="Precision machining and inspection, held to 2 microns.">
         CNC turning, 5-axis sliding-head automats, Traubs and vertical machining centres on one floor, backed by a
         full in-house quality standard room — VMM, contour tracer and surface roughness tester among the equipment
         that checks every part before it ships.
       </PageHeader>
 
-      <section className="mx-auto max-w-6xl px-6 pt-10 pb-20">
-        <div className="mb-12 flex flex-wrap gap-10">
-          <StatCounter value={2} suffix="µm" label="DIAMETER ACCURACY" />
-          <StatCounter value={0.5} decimals={1} prefix="Ra " label="SURFACE FINISH" />
-          <StatCounter value={50} suffix="+" label="MACHINES" />
-          <StatCounter value={1989} label="SINCE" />
-        </div>
+      <StatsBand />
+
+      <section className="mx-auto max-w-6xl px-6 pt-14 pb-20">
         <div className="mb-6 font-mono text-xs font-bold tracking-[0.16em] text-muted">CNC & TURNING</div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {mainMachines.map((m) => (
@@ -177,22 +173,26 @@ export default function CapabilitiesPage() {
           </h2>
           <p className="mb-10 max-w-[60ch] text-body">
             A dedicated quality standard room backs every job, holding diameter accuracy within 2 microns and
-            surface finish below Ra 0.5.
+            surface finish down to Ra 0.2.
           </p>
           <div className="grid gap-6 sm:grid-cols-3">
             {mainInspection.map((eq) => (
               <MachineCard key={eq.name} {...eq} />
             ))}
           </div>
-          <div className="mt-10 flex flex-wrap gap-2">
-            {metrology.map((m) => <Tag key={m} label={m} />)}
-          </div>
+          <ul className="mt-10 grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-bg text-center sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-line">
+            {metrology.map((m) => (
+              <li key={m} className="flex items-center justify-center px-4 py-5 text-[15px] font-semibold text-ink">
+                {m}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section id="processes" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16">
         <div className="mb-3 font-mono text-xs font-bold tracking-[0.16em] text-muted">PROCESSES</div>
-        <h2 className="font-heading mb-10 max-w-[44ch] text-3xl font-bold text-ink">
+        <h2 className="font-heading mb-10 text-2xl font-bold text-ink [text-wrap:pretty]! md:text-[1.7rem]">
           Through our trusted partner network, we can provide complete solutions for:
         </h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
