@@ -34,10 +34,9 @@ export default function ProductsPage() {
   return (
     <>
       <PageHeader eyebrow="PRODUCT PROFILE" title={<MarketText dom="What we deliver." intl="What we make." />}>
-        <MarketText
-          dom="Turned, forged, cast and finished precision parts. We manufacture select families in-house and source the rest through our audited partner network — one point of contact, full QCD ownership either way."
-          intl="Turned, forged, cast and finished precision parts, machined in-house to your drawing and inspected against defined check sheets."
-        />
+        We specialize in precision machining and take full ownership of quality, cost, and delivery as your single
+        point of contact, from sourcing forgings and castings through our approved and audited suppliers to machining
+        and co-ordinating heat and surface treatments as required.
       </PageHeader>
 
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-20">
