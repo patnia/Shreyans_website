@@ -62,7 +62,7 @@ export function HeroSlideshow() {
         aria-roledescription="carousel"
         aria-label="Featured specialised parts"
       >
-        <div className={`absolute inset-x-0 top-0 h-[54%] md:inset-y-0 md:h-full ${["installation-lever", "rod-end-bearing"].includes(slide.id) ? "md:left-[34%]" : "md:left-[24%]"}`}>
+        <div className={`absolute inset-x-0 top-0 h-[54%] md:inset-y-0 md:h-full ${["installation-lever", "rod-end-bearing"].includes(slide.id) ? "md:left-[34%]" : "md:left-[24%]"} ${slide.id === "groove-pin" ? "-translate-y-[16%]" : ""}`}>
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.id}
@@ -126,10 +126,10 @@ export function HeroSlideshow() {
                 <div className="mb-3 font-mono text-[11px] tracking-[0.16em] text-accent">
                   {slide.category.toUpperCase()}
                 </div>
-                <h2 className="font-heading text-3xl font-bold leading-[1.05] text-ink sm:text-4xl md:text-[3.35rem]">
+                <h2 className="font-heading text-[1.75rem] font-bold leading-[1.08] text-ink sm:text-[2.1rem] md:text-[2.9rem]">
                   {slide.headline}
                 </h2>
-                <p className="mt-3 max-w-[44ch] text-sm text-body sm:text-base">{slide.line}</p>
+                {slide.line && <p className="mt-3 max-w-[44ch] text-base text-body sm:text-lg">{slide.line}</p>}
                 <div className="mt-6 flex flex-wrap gap-3">
                   <button
                     onClick={() => setOpen(true)}

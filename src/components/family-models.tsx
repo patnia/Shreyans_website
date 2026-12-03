@@ -7,9 +7,9 @@ import type { Part } from "@/data/specializations";
 // V formation, in the order the parts are listed: the lead part sits at the
 // point, the other two on the upper arms. `size` keeps their real proportions.
 const SLOTS = [
-  { box: "left-[26%] top-[40%] h-[52%] w-[48%]", size: 0.68, label: "5RO" },
-  { box: "left-[5%] top-[9%] h-[42%] w-[40%]", size: 0.64, label: "O2", orientation: "0deg 90deg 0deg" },
-  { box: "left-[56%] top-[9%] h-[42%] w-[40%]", size: 0.61, label: "210E", orientation: "0deg 90deg 0deg" },
+  { box: "left-[26%] top-[35%] h-[50%] w-[48%]", size: 0.68, label: "Machined Investment Casting", short: "Investment Cast + Machined" },
+  { box: "left-[5%] top-[9%] h-[42%] w-[40%]", size: 0.64, label: "Pressed and Machined", orientation: "0deg 90deg 0deg" },
+  { box: "left-[56%] top-[9%] h-[42%] w-[40%]", size: 0.61, label: "Bar Turned", orientation: "0deg 90deg 0deg" },
 ];
 
 export function FamilyModels({
@@ -51,8 +51,15 @@ export function FamilyModels({
             onProgress={i === 0 ? onProgress : undefined}
             onCycle={i === 0 ? onCycle : undefined}
           />
-          <figcaption className="absolute inset-x-0 bottom-[4%] text-center font-mono text-[11px] tracking-[0.14em] text-white/65">
-            {SLOTS[i].label}
+          <figcaption className="absolute inset-x-0 bottom-[4%] text-center font-heading text-sm font-semibold text-white/85 md:text-[15px]">
+            {"short" in SLOTS[i] ? (
+              <>
+                <span className="md:hidden">{SLOTS[i].short}</span>
+                <span className="hidden md:inline">{SLOTS[i].label}</span>
+              </>
+            ) : (
+              SLOTS[i].label
+            )}
           </figcaption>
         </figure>
       ))}

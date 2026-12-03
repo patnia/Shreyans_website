@@ -54,7 +54,7 @@ export const specializations: Specialization[] = [
     highlight: { color: "#d4a73c", text: "Gold marks the M18 × 1.5 thread, not the part colour." },
     category: "Sensor Boss",
     headline: "Oxygen sensor bosses for the exhaust line, in SUS430.",
-    line: "Cast or turned from stock, finished on CNC, sizes held after plating.",
+    line: "",
     parts: [
       {
         slug: "18158-5r0-3000",
@@ -109,7 +109,7 @@ export const specializations: Specialization[] = [
     heroSize: 0.6,
     highlight: { color: "#00bfd0", text: "Blue marks the cross-drilled holes, not the part colour." },
     category: "Precision Aluminium Component",
-    headline: "PPAP-controlled aluminium spools, held to 0.05 mm.",
+    headline: "Aluminium spools, held to 0.05 mm.",
     line: "Six cross-drilled holes and stepped bores for fluid control.",
     parts: [
       {
@@ -118,14 +118,14 @@ export const specializations: Specialization[] = [
         number: "IMSP0181-110",
         model: "/models/imsp0181-110.glb",
         description: [
-          "IMSP0181-110 is a precision-machined spool produced from AL 6351-T6 aluminium to a customer-approved, PPAP-controlled drawing, featuring six close-tolerance cross-drilled through-holes and stepped bores held to a tight, repeatable fit for a global fluid-control and pneumatics OEM.",
+          "IMSP0181-110 is a precision-machined spool produced from AL 6351-T6 aluminium to a customer-approved drawing, featuring six close-tolerance cross-drilled through-holes and stepped bores held to a tight, repeatable fit for a global fluid-control and pneumatics OEM.",
           "The part is CNC machined to hold positional tolerances down to 0.05 mm, then anodised, with final dimensions verified after anodising as called out on the drawing.",
         ],
         specs: [
           { label: "Material", value: "AL 6351-T6" },
           { label: "Cross holes", value: "6 through" },
           { label: "Finish", value: "Anodised (Ra 1.6)" },
-          { label: "Standard", value: "PPAP / ISO" },
+          { label: "Tolerance", value: "0.05 mm" },
         ],
       },
     ],
@@ -164,7 +164,7 @@ export const specializations: Specialization[] = [
     highlight: { color: "#d4a73c", text: "Colours tell the pieces apart. The red bar coating is real." },
     category: "Adjustable Link Assembly",
     headline: "Adjustable link assemblies, 25 parts delivered as one.",
-    line: "Hex bar with a spherical rod end at each end, RH and LH.",
+    line: "Hex bar with a stainless steel rod end bearing at each end, RH and LH.",
     explode: { model: "/models/installation_lever_explode.glb", angle: [14, 30], zoom: 0.5 },
     parts: [
       {
@@ -173,13 +173,13 @@ export const specializations: Specialization[] = [
         number: "Installation_Lever",
         model: "/models/installation_lever.glb",
         description: [
-          "The Installation Lever is an adjustable link assembly: a red coated hex bar with a spherical rod end at each end, the bar marked RH and LH at its two ends and drilled with a cross hole at the centre.",
-          "Each rod end is held to its mounting by a bolt through the spherical bearing, with a nut stack, washer and split pin on the bolt tip, and locked on the bar with hex nuts on the rod end stud. Rod ends, bolts, nuts and washers are zinc plated.",
+          "The Installation Lever is an adjustable link assembly: a red coated hex bar with a stainless steel rod end bearing at each end, the bar marked RH and LH at its two ends and drilled with a cross hole at the centre.",
+          "Each rod end is held to its mounting by a bolt through the spherical bearing, with a nut stack, washer and split pin on the bolt tip, and locked on the bar with hex nuts on the rod end stud. The rod end bearings are stainless steel; the bolts, nuts and washers are zinc plated.",
         ],
         specs: [
           { label: "Assembly", value: "25 parts, 10 unique" },
           { label: "Bar", value: "Red coated hex, RH / LH" },
-          { label: "Joints", value: "Spherical rod ends" },
+          { label: "Joints", value: "SS rod end bearings" },
           { label: "Hardware", value: "Zinc plated" },
         ],
       },
@@ -218,7 +218,7 @@ export const specializations: Specialization[] = [
     highlight: { color: "#d9a35c", text: "Gold marks the spherical ball, not the part colour." },
     category: "Bearing Assembly",
     headline: "Stainless steel rod end bearings.",
-    line: "Single-piece body, full spherical form and a threaded connection.",
+    line: "Stainless steel body and ball, a Teflon layer and a phosphor-bronze casing.",
     explode: { model: "/models/rod_end_single_body_full_sphere_both_sides_m8_explode.glb", angle: [-28, -54], tilt: [72, 74], zoom: 0.45 },
     parts: [
       {
@@ -244,7 +244,7 @@ export const specializations: Specialization[] = [
     heroSize: 0.92,
     highlight: { color: "#5fcf4e", text: "Green marks the four grooves, not the part colour." },
     category: "Pin",
-    headline: "Stepped groove pins, machined from a single piece.",
+    headline: "Stepped groove pins in brass or steel, made to Ø3 mm – Ø10 mm.",
     line: "Four relief grooves, chamfered shoulder, radiused tip.",
     parts: [
       {
