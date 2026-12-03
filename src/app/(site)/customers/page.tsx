@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { PageHeader } from "@/components/page-header";
-import { LogoRows } from "@/components/ui/logo-rows";
 import { MovingBorderButton } from "@/components/ui/moving-border";
 import { MarketText, MarketOnly } from "@/components/market-text";
 
@@ -22,7 +21,6 @@ const customers = [
   { slug: "uniparts", name: "Uniparts Group", color: "#3a5582" },
 ];
 
-const logos = customers.map((c) => ({ src: `/images/customers/${c.slug}.png`, alt: c.name }));
 
 export default function CustomersPage() {
   return (
@@ -37,25 +35,12 @@ export default function CustomersPage() {
         />
       </PageHeader>
 
-      <section className="theme-dark relative isolate overflow-hidden bg-bg py-14">
-        <Image
-          src="/images/capabilities/floor-1.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="-z-20 object-cover opacity-45"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-dark/70 via-dark/35 to-dark/75" aria-hidden="true" />
-        <div className="mb-6 text-center font-mono text-sm font-semibold tracking-[0.16em] text-accent [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">MADE ON THIS FLOOR FOR</div>
-        <LogoRows logos={logos} single />
+      <section className="mx-auto max-w-6xl px-6 py-16">
         <MarketOnly show="domestic">
-          <p className="mx-auto mt-6 max-w-6xl px-6 text-center text-sm font-medium text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">
+          <p className="mb-8 text-center text-sm text-body">
             Our established domestic OEM customer base, shown here as proof of scale and quality standard.
           </p>
         </MarketOnly>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-5">
           {customers.map((c) => (
             <figure
