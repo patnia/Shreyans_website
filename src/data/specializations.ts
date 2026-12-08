@@ -1,4 +1,4 @@
-export type Highlight = { color: string; text: string };
+export type Highlight = { color: string; text: string; /** Extra dots when the note explains more than one colour. */ colors?: string[] };
 
 export type Part = {
   slug: string;
@@ -9,6 +9,10 @@ export type Part = {
   specs: { label: string; value: string }[];
   /** Overrides the group highlight where parts in a family differ. */
   highlight?: Highlight;
+  /** Camera angle down from straight above, in degrees (over 90 looks up from underneath), when the default side view hides the key features. */
+  viewPhi?: number;
+  /** Label of a spec to call out in the pop-up. */
+  emphasis?: string;
 };
 
 export type Specialization = {
@@ -31,12 +35,14 @@ export type Specialization = {
    * on a compressed curve, so small parts still read and large ones look larger.
    */
   heroSize: number;
+  /** A short callout shown as a pill on the Home slide, e.g. the plating. */
+  badge?: string;
   /** Still renders for the Products page tile, one per part shown. */
   stills: string[];
   /** Show every part in the family together on the Home hero. */
   showFamily?: boolean;
   /** What the coloured highlight on the 3D model marks. */
-  highlight: { color: string; text: string };
+  highlight: Highlight;
   parts: Part[];
 };
 
@@ -131,28 +137,31 @@ export const specializations: Specialization[] = [
     ],
   },
   {
-    id: "pintle",
-    stills: ["/images/parts/imsp0233-015.webp"],
-    heroSize: 0.42,
-    highlight: { color: "#a878e0", text: "Purple marks the barbed end, not the part colour." },
-    category: "Pintle",
-    headline: "Small precision pintles in SS 304.",
-    line: "Spherical head, short collar and a fine barbed tip.",
+    id: "coil-ring",
+    stills: ["/images/parts/coil_ring_rev_f.webp"],
+    heroSize: 0.62,
+    highlight: { color: "#d6ac52", text: "Gold marks the internal thread, not the part colour. The part is supplied black zinc plated." },
+    category: "Forged Ring",
+    badge: "Black zinc plated",
+    headline: "Forged coil rings, black zinc plated.",
+    line: "Hot forged and CNC machined, with an internal thread and a side slot for the coil lead.",
     parts: [
       {
-        slug: "imsp0233-015",
-        name: "Pintle",
-        number: "IMSP0233-015",
-        model: "/models/imsp0233-015.glb",
+        slug: "coil_ring_rev_f",
+        name: "Forged Coil Ring",
+        number: "Coil_Ring_Rev_F",
+        model: "/models/coil_ring_rev_f.glb",
+        viewPhi: 130,
+        emphasis: "Finish",
         description: [
-          "The Pintle is a small precision pin with a rounded, spherical head, a short collar and a fine barbed tip, produced from SS 304 stainless steel to drawing IMSP0233-015.",
-          "It is CNC machined, with the head, collar, stem and barbed end held to the customer's drawing tolerances and surface finish requirements.",
+          "The Coil Ring is a forged ring with a closed flange face and a recessed inner wall that carries a helical thread for holding a coil in place. A single machined slot on the outer wall provides the coil lead exit.",
+          "It is hot forged from a coil blank for a dense, uniform grain structure, then CNC turned and milled to hold tight concentricity and perpendicularity to the drawing, deburred, and finished with a black zinc plated, rust-preventive coating.",
         ],
         specs: [
-          { label: "Material", value: "SS 304" },
-          { label: "Process", value: "CNC machining" },
-          { label: "End", value: "Barbed tip" },
-          { label: "Finish", value: "Per customer spec" },
+          { label: "Material", value: "Coil blank" },
+          { label: "Process", value: "Forging + CNC machining" },
+          { label: "Feature", value: "Helical thread" },
+          { label: "Finish", value: "Black zinc plated" },
         ],
       },
     ],
@@ -239,28 +248,34 @@ export const specializations: Specialization[] = [
     ],
   },
   {
-    id: "groove-pin",
-    stills: ["/images/parts/grooved_stepped_pin_124p70.webp"],
-    heroSize: 0.92,
-    highlight: { color: "#5fcf4e", text: "Green marks the four grooves, not the part colour." },
-    category: "Pin",
-    headline: "Stepped groove pins in brass or steel, made to Ø3 mm – Ø10 mm.",
-    line: "Four relief grooves, chamfered shoulder, radiused tip.",
+    id: "inconel-shaft",
+    stills: ["/images/parts/shaft_pvna.webp"],
+    heroSize: 0.98,
+    highlight: {
+      color: "#d6ac52",
+      colors: ["#d6ac52", "#00b2d2"],
+      text: "Gold marks the three grooves and cyan the cross holes, not the part colour. The part is supplied black zinc plated.",
+    },
+    category: "Precision Shaft",
+    badge: "Black zinc plated",
+    headline: "Inconel 625 shafts, black zinc plated.",
+    line: "Precision ground bearing-grade body with three grooves near the head and two countersunk cross holes.",
     parts: [
       {
-        slug: "grooved_stepped_pin_124p70",
-        name: "Groove Pin",
-        number: "Grooved_Stepped_Pin_124p70",
-        model: "/models/grooved_stepped_pin_124p70.glb",
+        slug: "shaft_pvna",
+        name: "Inconel Shaft",
+        number: "Shaft_PVNA",
+        model: "/models/shaft_pvna.glb",
+        emphasis: "Finish",
         description: [
-          "The Groove Pin is a slender stepped pin with four evenly spaced relief grooves along its main body, a chamfered shoulder at one end and a radiused tip at the other. It is machined as a single piece, with the grooves, shoulder and ends held to the customer's drawing.",
-          "Produced by CNC machining, with sharp edges broken and burrs removed, and tolerances and surface finish held to the customer's requirement.",
+          "The Inconel Shaft is a precision ground shaft made from Inconel 625 with a smooth bearing-grade body, a chamfered and stepped end, and three fine grooves near the head. Two countersunk cross holes along its length provide pin location.",
+          "It is produced by CNC turning and grinding from Inconel 625 (alloy 625 to EN 2.4856 / UNS N06625), holding the bearing diameter to a tight tolerance with a fine surface finish, then black zinc plated for corrosion protection, with all sharp edges broken.",
         ],
         specs: [
-          { label: "Feature", value: "4 grooves" },
-          { label: "Form", value: "Stepped" },
-          { label: "Process", value: "CNC machining" },
-          { label: "Finish", value: "Per customer spec" },
+          { label: "Material", value: "Inconel 625" },
+          { label: "Process", value: "CNC turning + grinding" },
+          { label: "Cross holes", value: "2 countersunk" },
+          { label: "Finish", value: "Black zinc plated" },
         ],
       },
     ],
@@ -295,6 +310,43 @@ const slide = (id: string) => {
 const fromSlide = (id: string): Part => ({ ...slide(id).parts[0], highlight: slide(id).highlight });
 
 const still = (slug: string) => `/images/parts/${slug}.webp`;
+
+// The Pintle and Groove Pin left the Home slideshow; they stay on the Products page.
+const pintle: Part = {
+  slug: "imsp0233-015",
+  name: "Pintle",
+  number: "IMSP0233-015",
+  model: "/models/imsp0233-015.glb",
+  highlight: { color: "#a878e0", text: "Purple marks the barbed end, not the part colour." },
+  description: [
+    "The Pintle is a small precision pin with a rounded, spherical head, a short collar and a fine barbed tip, produced from SS 304 stainless steel to drawing IMSP0233-015.",
+    "It is CNC machined, with the head, collar, stem and barbed end held to the customer's drawing tolerances and surface finish requirements.",
+  ],
+  specs: [
+    { label: "Material", value: "SS 304" },
+    { label: "Process", value: "CNC machining" },
+    { label: "End", value: "Barbed tip" },
+    { label: "Finish", value: "Per customer spec" },
+  ],
+};
+
+const groovePin: Part = {
+  slug: "grooved_stepped_pin_124p70",
+  name: "Groove Pin",
+  number: "Grooved_Stepped_Pin_124p70",
+  model: "/models/grooved_stepped_pin_124p70.glb",
+  highlight: { color: "#5fcf4e", text: "Green marks the four grooves, not the part colour." },
+  description: [
+    "The Groove Pin is a slender stepped pin with four evenly spaced relief grooves along its main body, a chamfered shoulder at one end and a radiused tip at the other. It is machined as a single piece, with the grooves, shoulder and ends held to the customer's drawing.",
+    "Produced by CNC machining, with sharp edges broken and burrs removed, and tolerances and surface finish held to the customer's requirement.",
+  ],
+  specs: [
+    { label: "Feature", value: "4 grooves" },
+    { label: "Form", value: "Stepped" },
+    { label: "Process", value: "CNC machining" },
+    { label: "Finish", value: "Per customer spec" },
+  ],
+};
 
 const sensorBoss200E: Part = {
   slug: "18158l4aaq200",
@@ -371,9 +423,29 @@ export const productGroups: ProductGroup[] = [
     category: "Pin",
     family: true,
     tabsByName: true,
-    highlight: slide("pintle").highlight,
+    highlight: pintle.highlight!,
     stills: ["imsp0233-015", "grooved_stepped_pin_124p70", "sac-pwc-001"].map(still),
-    parts: [fromSlide("pintle"), fromSlide("groove-pin"), m1Pin],
+    parts: [pintle, groovePin, m1Pin],
+  },
+  {
+    id: "coil-ring",
+    title: "Forged Coil Ring",
+    category: "Forged Ring",
+    note: "Hot forged, then CNC machined and black zinc plated.",
+    family: false,
+    highlight: slide("coil-ring").highlight,
+    stills: slide("coil-ring").stills,
+    parts: slide("coil-ring").parts,
+  },
+  {
+    id: "inconel-shaft",
+    title: "Inconel Shaft",
+    category: "Precision Shaft",
+    note: "Inconel 625, CNC turned and ground.",
+    family: false,
+    highlight: slide("inconel-shaft").highlight,
+    stills: slide("inconel-shaft").stills,
+    parts: slide("inconel-shaft").parts,
   },
   {
     id: "egr-out",

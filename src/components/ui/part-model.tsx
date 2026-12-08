@@ -21,6 +21,8 @@ type Props = {
   onLoaded?: () => void;
   /** "roll pitch yaw", for a model exported on a different axis. */
   orientation?: string;
+  /** Camera angle down from straight above, in degrees. Lower looks further into the part. */
+  phi?: number;
 };
 
 type ViewerElement = HTMLElement & {
@@ -69,6 +71,7 @@ export function PartModel({
   onCycle,
   onLoaded,
   orientation,
+  phi: viewPhi = 78,
 }: Props) {
   const ref = useRef<ViewerElement | null>(null);
   const elapsed = useRef(0);
@@ -103,7 +106,7 @@ export function PartModel({
       longest.current = Math.max(d.x, d.y, d.z);
       if (motion) {
         const theta = motion === "explode" ? (explode?.angle[0] ?? 14) : START_THETA;
-        const phi = motion === "explode" ? (explode?.tilt?.[0] ?? 74) : 78;
+        const phi = motion === "explode" ? (explode?.tilt?.[0] ?? 74) : viewPhi;
         el.cameraOrbit = `${theta}deg ${phi}deg ${fitRadius(el, longest.current, size)}m`;
         requestAnimationFrame(() => el.jumpCameraToGoal());
       }
@@ -137,7 +140,7 @@ export function PartModel({
       const p = elapsed.current / cycleMs;
       const radius = fitRadius(el, longest.current, size);
       if (motion === "spin") {
-        el.cameraOrbit = `${START_THETA + 360 * p}deg 78deg ${radius}m`;
+        el.cameraOrbit = `${START_THETA + 360 * p}deg ${viewPhi}deg ${radius}m`;
       } else {
         const open = explodeAmount(p);
         const [from, to] = explode?.angle ?? [14, 30];
@@ -177,7 +180,7 @@ export function PartModel({
           exposure="1.4"
           shadow-intensity={motion === "explode" ? "0" : "0.85"}
           shadow-softness="1"
-          camera-orbit={motion ? undefined : `${START_THETA}deg 78deg 105%`}
+          camera-orbit={motion ? undefined : `${START_THETA}deg ${viewPhi}deg 105%`}
           min-camera-orbit={motion ? "auto auto 1%" : "auto auto 40%"}
           max-camera-orbit={motion ? "auto auto 2000%" : "auto auto 300%"}
           field-of-view="30deg"

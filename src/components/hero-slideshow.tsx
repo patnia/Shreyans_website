@@ -62,7 +62,7 @@ export function HeroSlideshow() {
         aria-roledescription="carousel"
         aria-label="Featured specialised parts"
       >
-        <div className={`absolute inset-x-0 top-0 h-[54%] md:inset-y-0 md:h-full ${["installation-lever", "rod-end-bearing"].includes(slide.id) ? "md:left-[34%]" : "md:left-[24%]"} ${slide.id === "groove-pin" ? "-translate-y-[16%]" : ""}`}>
+        <div className={`absolute inset-x-0 top-0 h-[54%] md:inset-y-0 md:h-full ${["installation-lever", "rod-end-bearing"].includes(slide.id) ? "md:left-[34%]" : "md:left-[24%]"} ${slide.id === "inconel-shaft" ? "-translate-y-[16%]" : ""}`}>
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.id}
@@ -86,6 +86,7 @@ export function HeroSlideshow() {
                   alt={`3D model of ${part.name}`}
                   className="relative h-full w-full"
                   size={slide.heroSize}
+                  phi={part.viewPhi}
                   explode={slide.explode}
                   motion={slide.explode ? "explode" : "spin"}
                   cycleMs={slide.explode ? EXPLODE_MS : SPIN_MS}
@@ -130,6 +131,12 @@ export function HeroSlideshow() {
                   {slide.headline}
                 </h2>
                 {slide.line && <p className="mt-3 max-w-[44ch] text-base text-body sm:text-lg">{slide.line}</p>}
+                {slide.badge && (
+                  <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-accent/60 bg-accent/10 px-3.5 py-1.5 font-mono text-xs font-semibold tracking-[0.08em] text-accent">
+                    <span className="h-2.5 w-2.5 rounded-full border border-white/40 bg-[#1b1c1f]" aria-hidden="true" />
+                    {slide.badge.toUpperCase()}
+                  </span>
+                )}
                 <div className="mt-6 flex flex-wrap gap-3">
                   <button
                     onClick={() => setOpen(true)}

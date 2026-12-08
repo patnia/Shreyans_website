@@ -60,7 +60,7 @@ export function PartViewerDialog({
           className="relative min-h-[300px] md:min-h-[480px]"
           style={{ background: "radial-gradient(circle at 50% 42%, #263647, #0b1118 75%)" }}
         >
-          <PartModel key={part.slug} src={part.model} alt={part.name} interactive className="absolute inset-0" />
+          <PartModel key={part.slug} src={part.model} alt={part.name} interactive phi={part.viewPhi} className="absolute inset-0" />
           <div className="pointer-events-none absolute inset-x-4 bottom-3 space-y-1.5">
             <ColourNote highlight={part.highlight ?? specialization.highlight} />
             <span className="block font-mono text-[11px] tracking-[0.1em] text-white/45">
@@ -103,9 +103,14 @@ export function PartViewerDialog({
 
           <dl className="grid grid-cols-2 gap-2">
             {part.specs.map((s) => (
-              <div key={s.label} className="rounded-lg border border-line px-3 py-2">
-                <dt className="font-mono text-[10px] tracking-[0.12em] text-muted">{s.label.toUpperCase()}</dt>
-                <dd className="mt-0.5 text-sm text-ink">{s.value}</dd>
+              <div
+                key={s.label}
+                className={`rounded-lg border px-3 py-2 ${part.emphasis === s.label ? "border-accent bg-accent/10" : "border-line"}`}
+              >
+                <dt className={`font-mono text-[10px] tracking-[0.12em] ${part.emphasis === s.label ? "text-accent" : "text-muted"}`}>
+                  {s.label.toUpperCase()}
+                </dt>
+                <dd className={`mt-0.5 text-sm ${part.emphasis === s.label ? "font-semibold text-ink" : "text-ink"}`}>{s.value}</dd>
               </div>
             ))}
           </dl>
