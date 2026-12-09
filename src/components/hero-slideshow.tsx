@@ -62,7 +62,7 @@ export function HeroSlideshow() {
         aria-roledescription="carousel"
         aria-label="Featured specialised parts"
       >
-        <div className={`absolute inset-x-0 top-0 h-[54%] md:inset-y-0 md:h-full ${["installation-lever", "rod-end-bearing"].includes(slide.id) ? "md:left-[34%]" : "md:left-[24%]"} ${slide.id === "inconel-shaft" ? "-translate-y-[16%]" : ""}`}>
+        <div className={`absolute inset-x-0 top-0 h-[54%] md:inset-y-0 md:h-full ${slide.id === "installation-lever" ? "md:left-[34%]" : "md:left-[24%]"} ${["inconel-shaft", "groove-pin"].includes(slide.id) ? "-translate-y-[16%]" : ""}`}>
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.id}

@@ -51,6 +51,35 @@ const sensorBossCopy = (variant: string) => [
   "The part is investment cast to near-net shape and then finished on a VMC CNC machining center, holding the internally threaded (M18 × 1.5) sensor bore, seating face, and weld skirt to the tolerances needed for a consistent, leak-free fit in the final assembly.",
 ];
 
+// Not on the Home slideshow any more; the Products page still uses it.
+const rodEndBearing: Specialization = {
+  id: "rod-end-bearing",
+  stills: ["/images/parts/rod_end_single_body_full_sphere_both_sides_m8.webp"],
+  heroSize: 0.52,
+  highlight: { color: "#d9a35c", text: "Gold marks the spherical ball, not the part colour." },
+  category: "Bearing Assembly",
+  headline: "Stainless steel rod end bearings.",
+  line: "Stainless steel body and ball, a Teflon layer and a phosphor-bronze casing.",
+  explode: { model: "/models/rod_end_single_body_full_sphere_both_sides_m8_explode.glb", angle: [-28, -54], tilt: [72, 74], zoom: 0.45 },
+  parts: [
+    {
+      slug: "rod_end_single_body_full_sphere_both_sides_m8",
+      name: "Stainless Steel Bearing Assembly",
+      number: "M8",
+      model: "/models/rod_end_single_body_full_sphere_both_sides_m8.glb",
+      description: [
+        "A single-body stainless steel bearing assembly machined as one piece, with a full spherical form on both sides and a threaded connection.",
+        "Produced by CNC machining, for a clean, consistent geometry from part to part.",
+      ],
+      specs: [
+        { label: "Body", value: "Single piece" },
+        { label: "Form", value: "Full sphere" },
+        { label: "Process", value: "CNC machining" },
+      ],
+    },
+  ],
+};
+
 export const specializations: Specialization[] = [
   {
     id: "sensor-boss",
@@ -132,6 +161,33 @@ export const specializations: Specialization[] = [
           { label: "Cross holes", value: "6 through" },
           { label: "Finish", value: "Anodised (Ra 1.6)" },
           { label: "Tolerance", value: "0.05 mm" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "pintle",
+    stills: ["/images/parts/imsp0233-015.webp"],
+    heroSize: 0.42,
+    highlight: { color: "#a878e0", text: "Purple marks the barbed end, not the part colour." },
+    category: "Pintle",
+    headline: "Small precision pintles in SS 304.",
+    line: "Spherical head, short collar and a fine barbed tip.",
+    parts: [
+      {
+        slug: "imsp0233-015",
+        name: "Pintle",
+        number: "IMSP0233-015",
+        model: "/models/imsp0233-015.glb",
+        description: [
+          "The Pintle is a small precision pin with a rounded, spherical head, a short collar and a fine barbed tip, produced from SS 304 stainless steel to drawing IMSP0233-015.",
+          "It is CNC machined, with the head, collar, stem and barbed end held to the customer's drawing tolerances and surface finish requirements.",
+        ],
+        specs: [
+          { label: "Material", value: "SS 304" },
+          { label: "Process", value: "CNC machining" },
+          { label: "End", value: "Barbed tip" },
+          { label: "Finish", value: "Per customer spec" },
         ],
       },
     ],
@@ -221,28 +277,28 @@ export const specializations: Specialization[] = [
     ],
   },
   {
-    id: "rod-end-bearing",
-    stills: ["/images/parts/rod_end_single_body_full_sphere_both_sides_m8.webp"],
-    heroSize: 0.52,
-    highlight: { color: "#d9a35c", text: "Gold marks the spherical ball, not the part colour." },
-    category: "Bearing Assembly",
-    headline: "Stainless steel rod end bearings.",
-    line: "Stainless steel body and ball, a Teflon layer and a phosphor-bronze casing.",
-    explode: { model: "/models/rod_end_single_body_full_sphere_both_sides_m8_explode.glb", angle: [-28, -54], tilt: [72, 74], zoom: 0.45 },
+    id: "groove-pin",
+    stills: ["/images/parts/grooved_stepped_pin_124p70.webp"],
+    heroSize: 0.92,
+    highlight: { color: "#5fcf4e", text: "Green marks the four grooves, not the part colour." },
+    category: "Pin",
+    headline: "Stepped groove pins in brass or steel, made to Ø3 mm – Ø10 mm.",
+    line: "Four relief grooves, chamfered shoulder, radiused tip.",
     parts: [
       {
-        slug: "rod_end_single_body_full_sphere_both_sides_m8",
-        name: "Stainless Steel Bearing Assembly",
-        number: "M8",
-        model: "/models/rod_end_single_body_full_sphere_both_sides_m8.glb",
+        slug: "grooved_stepped_pin_124p70",
+        name: "Groove Pin",
+        number: "Grooved_Stepped_Pin_124p70",
+        model: "/models/grooved_stepped_pin_124p70.glb",
         description: [
-          "A single-body stainless steel bearing assembly machined as one piece, with a full spherical form on both sides and a threaded connection.",
-          "Produced by CNC machining, for a clean, consistent geometry from part to part.",
+          "The Groove Pin is a slender stepped pin with four evenly spaced relief grooves along its main body, a chamfered shoulder at one end and a radiused tip at the other. It is machined as a single piece, with the grooves, shoulder and ends held to the customer's drawing.",
+          "Produced by CNC machining, with sharp edges broken and burrs removed, and tolerances and surface finish held to the customer's requirement.",
         ],
         specs: [
-          { label: "Body", value: "Single piece" },
-          { label: "Form", value: "Full sphere" },
+          { label: "Feature", value: "4 grooves" },
+          { label: "Form", value: "Stepped" },
           { label: "Process", value: "CNC machining" },
+          { label: "Finish", value: "Per customer spec" },
         ],
       },
     ],
@@ -301,7 +357,7 @@ export type ProductGroup = {
 };
 
 const slide = (id: string) => {
-  const found = specializations.find((s) => s.id === id);
+  const found = [...specializations, rodEndBearing].find((s) => s.id === id);
   if (!found) throw new Error(`No specialisation "${id}"`);
   return found;
 };
